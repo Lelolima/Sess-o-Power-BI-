@@ -116,15 +116,15 @@ def carregar_dados() -> Tuple[pd.DataFrame, pd.DataFrame]:
             'Leitos_Disponiveis': np.random.randint(180, 220, NUM_DIAS),
         })
 
-        # Dados por especialidade com distribuição realista
-        n_registros = len(ESPECIALIDADES) * 12
-        dados_especialidade = pd.DataFrame({
-            'Especialidade': ESPECIALIDADES * 12,
-            'Mes': MESES * len(ESPECIALIDADES),
-            'Custo_Medio': np.random.uniform(3000, 8000, n_registros),
-            'Pacientes': np.random.randint(50, 200, n_registros),
-            'Tempo_Espera': np.random.uniform(1, 24, n_registros),
-        })
+        # Uma observação sintética para cada par especialidade × mês.
+        # Repetir as duas listas independentemente cria pares duplicados.
+        dados_especialidade = pd.MultiIndex.from_product(
+            [ESPECIALIDADES, MESES], names=['Especialidade', 'Mes']
+        ).to_frame(index=False)
+        n_registros = len(dados_especialidade)
+        dados_especialidade['Custo_Medio'] = np.random.uniform(3000, 8000, n_registros)
+        dados_especialidade['Pacientes'] = np.random.randint(50, 200, n_registros)
+        dados_especialidade['Tempo_Espera'] = np.random.uniform(1, 24, n_registros)
 
         return ocupacao, dados_especialidade
 

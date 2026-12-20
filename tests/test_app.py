@@ -41,3 +41,22 @@ def test_calcular_kpis_operacionais():
     assert k["delta_giro"] == pytest.approx(1.0)
     assert k["tempo_espera"] == pytest.approx(3.0)
     assert k["tempo_espera_medio"] == pytest.approx(4.0)
+
+
+
+def test_dados_sinteticos_cobrem_todas_especialidades_em_todos_os_meses():
+    from itertools import product
+
+    import pandas as pd
+
+    from src.web.app import ESPECIALIDADES, MESES, carregar_dados
+
+    ocupacao, especialidades = carregar_dados()
+    pares = list(especialidades[["Especialidade", "Mes"]].itertuples(index=False, name=None))
+    esperados = set(product(ESPECIALIDADES, MESES))
+    assert len(pares) == len(esperados) == 96
+    assert set(pares) == esperados
+    assert not especialidades.duplicated(["Especialidade", "Mes"]).any()
+    assert ocupacao["Data"].is_unique
+    _, segunda_leitura = carregar_dados()
+    pd.testing.assert_frame_equal(especialidades, segunda_leitura)

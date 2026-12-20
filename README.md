@@ -1,5 +1,14 @@
 # 🏥 Dashboard Hospitalar - Power BI Analytics
 
+## Demonstração animada
+
+[![Demo de cobertura sintética do BI hospitalar. Abra para ver o diagrama.](screenshots/demo-qualidade-hospitalar.svg)](screenshots/demo-qualidade-hospitalar.svg)
+
+Prévia ilustrativa, não um painel conectado. O diagrama realça os cartões com foco ou ponteiro quando aberto em um navegador compatível; a miniatura do GitHub pode ficar estática.
+
+**Interação com o aplicativo:** após instalar as dependências da seção de execução, rode `streamlit run src/web/app.py`. Selecione **Análise por Especialidade** e explore os gráficos. A matriz da demo contém 96 pares únicos de especialidade × mês.
+
+
 [![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi)](https://powerbi.microsoft.com)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python)](https://python.org)
 [![SQL](https://img.shields.io/badge/SQL-Server-4479A1?logo=microsoftsqlserver)](https://microsoft.com/sql-server)
@@ -102,7 +111,7 @@ Acesse a versão web interativa: **[healthcare-analytics.netlify.app](https://he
 └── .github/workflows/ci.yml   # lint + testes + build Docker (sem deploy)
 ```
 
-> Não há `dashboards/*.pbix` nem `data/*.csv` versionados.
+> Não há `dashboards/*.pbix` nem `data/*.csv` versionados. O app Streamlit gera uma linha sintética por especialidade e mês (96 no total); não lê os CSVs do script de ETL, que são uma alternativa separada para estudos de BI.
 
 ---
 
